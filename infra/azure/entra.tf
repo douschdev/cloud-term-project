@@ -22,8 +22,8 @@ resource "azuread_application" "receiptbox" {
 
   single_page_application {
     redirect_uris = [
-      "https://${azurerm_static_web_app.web.default_host_name}",
-      "http://localhost:5173",
+      "https://${azurerm_static_web_app.web.default_host_name}/",
+      "http://localhost:5173/",
     ]
   }
 }
