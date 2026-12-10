@@ -19,7 +19,7 @@ variable "location" {
 variable "swa_location" {
   description = "Azure Static Web Apps supported region (Free tier)"
   type        = string
-  default     = "westeurope"
+  default     = "eastus2"
 }
 
 variable "api_image" {
