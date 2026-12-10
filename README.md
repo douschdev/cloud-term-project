@@ -15,7 +15,7 @@ flowchart LR
     Entra["Microsoft Entra ID"]
 
     subgraph Azure["Microsoft Azure"]
-        SWA["Azure Static Web Apps (React + Vite + Tailwind)"]
+        SWA["Azure Static Web Apps (React + Vite + Material UI)"]
         ACA["Azure Container Apps (Bun + Hono API, scale-to-zero)"]
         Cosmos["Azure Cosmos DB NoSQL (Free Tier)"]
         AKV["Azure Key Vault"]
