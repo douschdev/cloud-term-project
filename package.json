@@ -1,0 +1,14 @@
+{
+  "name": "receiptbox",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "bun --filter @receiptbox/api dev",
+    "dev:web": "bun --filter @receiptbox/web dev",
+    "build": "bun --filter @receiptbox/api build && bun --filter @receiptbox/receipt-processor build && bun --filter @receiptbox/web build",
+    "typecheck": "bun --filter '*' typecheck",
+    "test": "bun --filter @receiptbox/api test && bun --filter @receiptbox/receipt-processor test"
+  }
+}
