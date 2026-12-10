@@ -64,7 +64,7 @@ export async function uploadReceiptToS3(uploadUrl: string, file: File): Promise<
     body: file,
   });
   if (!res.ok) {
-    throw new Error(`S3 fiş yükleme başarısız (HTTP ${res.status})`);
+    throw new Error(`Fiş görseli yüklenemedi (HTTP ${res.status})`);
   }
 }
 
