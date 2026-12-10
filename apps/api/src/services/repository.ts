@@ -37,12 +37,14 @@ export class CosmosExpenseRepository implements ExpenseRepository {
       parameters.push({ name: "@category", value: filter.category });
     }
 
-    const query = `SELECT * FROM c WHERE ${conditions.join(" AND ")} ORDER BY c.date DESC, c.createdAt DESC`;
+    const query = `SELECT * FROM c WHERE ${conditions.join(" AND ")}`;
     const { resources } = await this.container.items
       .query<Expense>({ query, parameters }, { partitionKey: userId })
       .fetchAll();
 
-    return resources;
+    return resources.sort(
+      (a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)
+    );
   }
 
   async getById(userId: string, id: string): Promise<Expense | null> {
