@@ -1,0 +1,21 @@
+{
+  "name": "@receiptbox/receipt-processor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/index.ts --outfile dist/index.js --target node --format cjs --external @aws-sdk/client-s3 --external @aws-sdk/client-secrets-manager",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/client-secrets-manager": "^3.750.0",
+    "jimp": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.147",
+    "@types/bun": "^1.2.4",
+    "typescript": "^5.7.3"
+  }
+}
