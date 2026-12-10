@@ -151,9 +151,8 @@ Copy `.env.example` to `.env` in `apps/api` and `apps/web` to run locally (`bun 
 | **Total Estimated Cost** | | **< \$0.50** (Budget cap: \$30) |
 
 ### Actual Cost Screenshots
-_(Capture screenshots from Azure Cost Management and AWS Billing before running `terraform destroy` and save them under `docs/`):_
-- Azure Cost Management: `docs/cost-azure.png`
-- AWS Billing & Cost Explorer: `docs/cost-aws.png`
+- **Azure Cost Management:** ![Azure Cost](docs/cost-azure.jpeg)
+- **AWS Billing & Cost Explorer:** ![AWS Cost](docs/cost-aws.png)
 
 ---
 
