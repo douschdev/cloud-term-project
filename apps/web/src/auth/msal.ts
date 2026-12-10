@@ -24,7 +24,7 @@ function getMsalInstance(): PublicClientApplication {
   if (!msalInstance) {
     if (!clientId) {
       throw new Error(
-        "VITE_ENTRA_CLIENT_ID tanımlı değil. Lütfen Entra ID ortam değişkenlerini kontrol edin."
+        "Oturum yapılandırması eksik. Lütfen uygulama ayarlarını kontrol edin."
       );
     }
     msalInstance = new PublicClientApplication({
@@ -86,7 +86,7 @@ export async function signInWithEntra(): Promise<AuthSessionUser> {
   const scopes = apiScope ? ["openid", "profile", apiScope] : ["openid", "profile"];
   const result = await pca.loginPopup({ scopes });
   if (!result.account) {
-    throw new Error("Microsoft Entra ID oturum hesabı alınamadı.");
+    throw new Error("Hesap bilgileri alınamadı.");
   }
   pca.setActiveAccount(result.account);
   return toSessionUser(result.account);

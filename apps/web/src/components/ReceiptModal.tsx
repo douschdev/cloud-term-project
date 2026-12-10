@@ -1,4 +1,19 @@
-import { CheckCircle2, ExternalLink, ShieldCheck, X } from "lucide-react";
+import CloseIcon from "@mui/icons-material/Close";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import {
+  Alert,
+  Box,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Divider,
+  Grid2 as Grid,
+  IconButton,
+  Stack,
+  Typography,
+} from "@mui/material";
 import type { Expense } from "../types.ts";
 
 interface ReceiptModalProps {
@@ -15,101 +30,160 @@ export function ReceiptModal({
   onClose,
 }: ReceiptModalProps) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
-          <div>
-            <h3 className="text-lg font-semibold text-white">{expense.title}</h3>
-            <p className="text-xs text-slate-400">
-              {expense.date} • {expense.category} •{" "}
-              {expense.amount.toLocaleString("tr-TR", {
-                style: "currency",
-                currency: expense.currency,
-              })}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-            aria-label="Kapat"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
+    <Dialog open onClose={onClose} maxWidth="md" fullWidth>
+      <DialogTitle sx={{ pr: 6 }}>
+        <Typography variant="h6" component="div">
+          {expense.title}
+        </Typography>
+        <Typography variant="caption" color="text.secondary">
+          {expense.date} • {expense.category} •{" "}
+          {expense.amount.toLocaleString("tr-TR", {
+            style: "currency",
+            currency: expense.currency,
+          })}
+        </Typography>
+        <IconButton
+          aria-label="Kapat"
+          onClick={onClose}
+          sx={{ position: "absolute", right: 12, top: 12 }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
 
-        <div className="grid gap-6 p-6 md:grid-cols-2">
-          <div className="flex items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-3">
-            <img
-              src={thumbUrl ?? originalUrl}
-              alt={`${expense.title} fiş görseli`}
-              className="max-h-80 w-auto rounded-lg object-contain"
-            />
-          </div>
+      <DialogContent dividers>
+        <Grid container spacing={3}>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Box
+              sx={{
+                bgcolor: "#F8FAFC",
+                border: "1px solid",
+                borderColor: "divider",
+                borderRadius: 2,
+                p: 2,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: 280,
+              }}
+            >
+              <Box
+                component="img"
+                src={thumbUrl ?? originalUrl}
+                alt={`${expense.title} fiş görseli`}
+                sx={{
+                  maxHeight: 360,
+                  maxWidth: "100%",
+                  objectFit: "contain",
+                  borderRadius: 1,
+                }}
+              />
+            </Box>
+          </Grid>
 
-          <div className="flex flex-col justify-between space-y-4">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-emerald-400">
-                {expense.status === "verified" ? (
-                  <>
-                    <CheckCircle2 className="h-4 w-4" />
-                    AWS Lambda ile Doğrulandı
-                  </>
-                ) : (
-                  <span className="text-amber-400">Doğrulama bekleniyor...</span>
-                )}
-              </div>
-
-              {expense.receiptMeta && (
-                <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Çözünürlük</span>
-                    <span className="font-mono text-slate-200">
-                      {expense.receiptMeta.width} × {expense.receiptMeta.height} px
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Dosya Boyutu</span>
-                    <span className="font-mono text-slate-200">
-                      {(expense.receiptMeta.sizeBytes / 1024).toFixed(1)} KB
-                    </span>
-                  </div>
-                  <div className="pt-1">
-                    <span className="block text-slate-400">SHA-256 Bütünlük Özeti</span>
-                    <code className="mt-1 block break-all rounded bg-slate-900 p-2 font-mono text-[11px] text-indigo-300">
-                      {expense.receiptMeta.sha256 || "—"}
-                    </code>
-                  </div>
-                </div>
+          <Grid size={{ xs: 12, md: 6 }}>
+            <Stack spacing={2}>
+              {expense.status === "verified" ? (
+                <Alert severity="success" variant="outlined">
+                  Fiş görseli başarıyla işlendi ve doğrulandı.
+                </Alert>
+              ) : (
+                <Alert severity="info" variant="outlined">
+                  Fiş görseli işleniyor, kısa süre içinde güncellenecektir.
+                </Alert>
               )}
 
-              <div className="flex items-start gap-2 rounded-xl border border-indigo-500/20 bg-indigo-500/10 p-3 text-xs text-indigo-200">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
-                <span>
-                  Bu görsel özel (private) AWS S3 bucket&apos;ından kısa ömürlü imzalı
-                  URL ile sunulur.
-                </span>
-              </div>
-            </div>
+              <Stack
+                spacing={1.25}
+                divider={<Divider flexItem />}
+                sx={{
+                  p: 2,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  borderRadius: 2,
+                  bgcolor: "#FAFBFC",
+                }}
+              >
+                <DetailRow label="Kategori" value={expense.category} />
+                <DetailRow label="Tarih" value={expense.date} />
+                <DetailRow
+                  label="Tutar"
+                  value={expense.amount.toLocaleString("tr-TR", {
+                    style: "currency",
+                    currency: expense.currency,
+                  })}
+                />
+                {expense.receiptMeta && (
+                  <>
+                    <DetailRow
+                      label="Görsel Boyutu"
+                      value={`${expense.receiptMeta.width} × ${expense.receiptMeta.height} px`}
+                    />
+                    <DetailRow
+                      label="Dosya Boyutu"
+                      value={`${(expense.receiptMeta.sizeBytes / 1024).toFixed(1)} KB`}
+                    />
+                    {expense.receiptMeta.sha256 && (
+                      <DetailRow
+                        label="Doğrulama Kodu"
+                        value={expense.receiptMeta.sha256.slice(0, 16).toUpperCase()}
+                        mono
+                      />
+                    )}
+                  </>
+                )}
+              </Stack>
 
-            <a
-              href={originalUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-500"
-            >
-              Orijinal Fişi Yeni Sekmede Aç
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+              <Typography variant="caption" color="text.secondary">
+                Fiş görselleriniz yalnızca hesabınıza özel olarak güvenli bağlantılarla
+                görüntülenir.
+              </Typography>
+            </Stack>
+          </Grid>
+        </Grid>
+      </DialogContent>
+
+      <DialogActions sx={{ px: 3, py: 2 }}>
+        <Button onClick={onClose} color="secondary">
+          Kapat
+        </Button>
+        <Button
+          component="a"
+          href={originalUrl}
+          target="_blank"
+          rel="noreferrer"
+          variant="contained"
+          endIcon={<OpenInNewIcon />}
+        >
+          Orijinal Fişi Aç
+        </Button>
+      </DialogActions>
+    </Dialog>
+  );
+}
+
+function DetailRow({
+  label,
+  value,
+  mono = false,
+}: {
+  label: string;
+  value: string;
+  mono?: boolean;
+}) {
+  return (
+    <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={2}>
+      <Typography variant="caption" color="text.secondary">
+        {label}
+      </Typography>
+      <Typography
+        variant="body2"
+        fontWeight={500}
+        color="text.primary"
+        sx={mono ? { fontFamily: "monospace", fontSize: "0.75rem" } : undefined}
+      >
+        {value}
+      </Typography>
+    </Stack>
   );
 }
