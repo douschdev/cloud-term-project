@@ -15,8 +15,10 @@ export function initAnalytics(): void {
 
   gaInitialized = true;
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  window.gtag = function gtag() {
+    // gtag.js requires the native Arguments object in dataLayer, not a rest-parameter Array
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
 
   const script = document.createElement("script");
