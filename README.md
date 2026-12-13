@@ -2,7 +2,7 @@
 
 **ReceiptBox** is a small, complete multi-cloud web application where users sign in with **Microsoft Entra ID**, record expenses in **Azure Cosmos DB**, upload receipt images directly into a **private Amazon S3 bucket**, and watch an **event-driven AWS Lambda** automatically generate thumbnails, compute SHA-256 integrity hashes, and call back into the **Azure Container Apps** API to mark each receipt as verified.
 
-> **Demo Video (<= 10 min):** _[Add YouTube Unlisted / OneDrive / Google Drive link here before submission]_
+> **Demo Video (<= 10 min):** https://youtu.be/7-L1Y0lAn74
 
 ---
 
@@ -153,22 +153,3 @@ Copy `.env.example` to `.env` in `apps/api` and `apps/web` to run locally (`bun 
 ### Actual Cost Screenshots
 - **Azure Cost Management:** ![Azure Cost](docs/cost-azure.jpeg)
 - **AWS Billing & Cost Explorer:** ![AWS Cost](docs/cost-aws.png)
-
----
-
-## 8. Team Contribution
-
-This is a **solo project** completed individually by **douschdev**:
-- Application architecture & implementation (`apps/web`, `apps/api`, `apps/receipt-processor`)
-- Multi-cloud Infrastructure as Code (`infra/azure`, `infra/aws`)
-- GitHub Actions OIDC CI/CD pipelines & bootstrap automation
-- Testing, cost monitoring, documentation, and demo video
-
----
-
-## 9. Demo Video Script Outline (Max 10 Minutes)
-
-1. **0:00–1:00 — Idea & Architecture:** Introduce ReceiptBox and walk through the Azure + AWS Mermaid architecture diagram.
-2. **1:00–5:00 — Live Application Demo:** Sign in with Microsoft Entra ID, add an expense (stored in Azure Cosmos DB), upload a receipt image (stored in private AWS S3 → triggers AWS Lambda → badge transitions from `AWS Lambda İşliyor` to `Doğrulandı` with thumbnail & SHA-256), and show the `upload_receipt` event live in Google Analytics 4 Real-Time view.
-3. **5:00–9:00 — IaC, CI/CD & Secrets:** Walk through `infra/azure` and `infra/aws`, show a Pull Request `terraform plan` run and `main` merge `deploy` run in GitHub Actions (highlighting OIDC login), and inspect secrets stored in Azure Key Vault and AWS Secrets Manager (confirming zero plain secrets in app settings or repo).
-4. **9:00–10:00 — Costs & Improvements:** Show Azure Cost Management & AWS Billing dashboards + \$5 budget alerts, and discuss future improvements (e.g., Azure Managed Identity direct OIDC federation to AWS STS to eliminate even the least-privilege IAM user key, OCR text extraction on receipts, and custom domain with TLS).
